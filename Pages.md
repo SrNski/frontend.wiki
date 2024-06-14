@@ -3,7 +3,7 @@
 
 The App.tsx file serves as the main entry point for the application. It sets up the necessary providers and routes for the application, ensuring that different components are rendered based on the current URL path. It ensures that users and admins can navigate to different parts of the application securely and that the application is properly localized and authenticated.
 
-Informations regarding [Wrappers](https://github.com/amplimindcc/frontend/wiki/Components#wrappers), [Providers](https://github.com/amplimindcc/frontend/wiki/Components#providers) and [Toast](https://github.com/amplimindcc/frontend/wiki/Services#toast).
+Informations regarding [Wrappers](https://github.com/SrNski/frontend/wiki/Components#wrappers), [Providers](https://github.com/SrNski/frontend/wiki/Components#providers) and [Toast](https://github.com/SrNski/frontend/wiki/Services#toast).
 
 _Questions regarding App component: [@cwsyth](https://github.com/cwsyth), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
@@ -61,7 +61,7 @@ _Questions regarding Welcome page: [@samuelhertrich](https://github.com/samuelhe
 The Users page displays the user management. It shows all existing users with their respective email address, status, admin status and their invite token expiration date in a AG Grid table and offers the functionality to reinvite users, delete them or add new users.
 
 ### Adding users
-Adding a new user is achieved using the **_Add User_ form**. The new users email address in the input field is checked for validity using `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` and an [Error](https://github.com/amplimindcc/frontend/wiki/Components#Error) is displayed if the email is invalid. The admin checkbox is used to specify if the new user should be a contestant or an admin. Clicking the **Add User** button asks for confirmation and sends a request to the backend. As soon as the backend returns a success the new user received an email containing his personal invite link and is rendered in the table.
+Adding a new user is achieved using the **_Add User_ form**. The new users email address in the input field is checked for validity using `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` and an [Error](https://github.com/SrNski/frontend/wiki/Components#Error) is displayed if the email is invalid. The admin checkbox is used to specify if the new user should be a contestant or an admin. Clicking the **Add User** button asks for confirmation and sends a request to the backend. As soon as the backend returns a success the new user received an email containing his personal invite link and is rendered in the table.
 
 ### Deleting users
 Deleting a user with the **Delete** button requests the backend to delete the user after confirming the action(ConfirmationModal). When the backend returns success, the table is updated and the entry for the deleted user is no longer displayed.
@@ -94,7 +94,7 @@ _Questions regarding Challenges page: [@Edgarianom1212](https://github.com/Edgar
 ## Submissions
 `./src/pages/Admin/components/Submissions`
 
-The submission page contains all the submissions that are made or initialized by the users. It shows the email of the user alongside the result, state, turn-in-date, expiration-date and ID. The result leads to the github repository of the user and is only visible if the state of the submission is set to _SUBMITTED_. If the state is set to _SUBMITTED_ the admin can set the the state to _REVIEWED_. It uses the [useInterval()](https://github.com/amplimindcc/frontend/wiki/Components#useInterval) hook for polling.
+The submission page contains all the submissions that are made or initialized by the users. It shows the email of the user alongside the result, state, turn-in-date, expiration-date and ID. The result leads to the github repository of the user and is only visible if the state of the submission is set to _SUBMITTED_. If the state is set to _SUBMITTED_ the admin can set the the state to _REVIEWED_. It uses the [useInterval()](https://github.com/SrNski/frontend/wiki/Components#useInterval) hook for polling.
 
 _Questions regarding Submissions page: [@Edgarianom1212](https://github.com/Edgarianom1212), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
@@ -104,14 +104,14 @@ _Questions regarding Submissions page: [@Edgarianom1212](https://github.com/Edga
 `./src/pages/Commit`
 
 The Commit Page displays the project description and a form for submitting his submission.
-It uses the custom form components [LocalizedFileInput](https://github.com/amplimindcc/frontend/wiki/Components#LocalizedFileInput) and [Error](https://github.com/amplimindcc/frontend/wiki/Components#Error)
+It uses the custom form components [LocalizedFileInput](https://github.com/SrNski/frontend/wiki/Components#LocalizedFileInput) and [Error](https://github.com/SrNski/frontend/wiki/Components#Error)
 
 ### Expiration Status
 
 Upon component mount, the useEffect hook triggers an asynchronous fetch for the submission status of the project. The status determines whether the project has expired, is already submitted or still in progress:
 
 * **expired**: Display expired container
-* **submissionStates is (SUBMITTED or REVIEWED)**: Redirection to [ProjectState](https://github.com/amplimindcc/frontend/wiki/Pages#projectstate)
+* **submissionStates is (SUBMITTED or REVIEWED)**: Redirection to [ProjectState](https://github.com/SrNski/frontend/wiki/Pages#projectstate)
 * **Other**: Render the commit form.
 
 ### Fetch Project Information
@@ -138,7 +138,7 @@ The file upload form field has its own custom errors. Note that these use a `key
 
 The handleSubmit function includes a try-catch block to handle login attempts and displays the result inside the `Toaster`. The response status codes are managed as follows:
 
-* **StatusCodes.OK**: Successful request and navigates to [ProjectState](https://github.com/amplimindcc/frontend/wiki/Pages#projectstate) page.
+* **StatusCodes.OK**: Successful request and navigates to [ProjectState](https://github.com/SrNski/frontend/wiki/Pages#projectstate) page.
 * **StatusCodes.FORBIDDEN**: Displays an error toast indicating a zip file that is too large when decompressed or detection of a zip bomb.
 * **StatusCodes.CONFLICT**: Displays an error toast indicating an already submitted project.
 * **StatusCodes.GONE**: Displays an error toast indicating an expired submission.
@@ -155,7 +155,7 @@ _Questions regarding Commit page: [@ImpyKid](https://github.com/ImpyKid), [@Myst
 # Logout
 `./src/pages/Logout`
 
-This page is reached by clicking ones username in the [Navigation](https://github.com/amplimindcc/frontend/wiki/Components#navigation) component. It provides a single **Logout** button that is used to end the current session by using SpringBoots default logout endpoint.
+This page is reached by clicking ones username in the [Navigation](https://github.com/SrNski/frontend/wiki/Components#navigation) component. It provides a single **Logout** button that is used to end the current session by using SpringBoots default logout endpoint.
 
 _Questions regarding Logout page: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
@@ -173,13 +173,13 @@ _Questions regarding ProjectState page: [@samuelhertrich](https://github.com/sam
 # ResetPassword
 `./src/pages/ResetPassword`
 
-After getting a email with reset password hyperlink containing the token the user can set a new password. While input the new password, the requirements must be fullfilled (like special characters, length, etc.). The two input fields for password input have to be equal. About checking the strength of a password, please see [Password Service](https://github.com/amplimindcc/frontend/wiki/Services#password).
+After getting a email with reset password hyperlink containing the token the user can set a new password. While input the new password, the requirements must be fullfilled (like special characters, length, etc.). The two input fields for password input have to be equal. About checking the strength of a password, please see [Password Service](https://github.com/SrNski/frontend/wiki/Services#password).
 
 ### Handling Change Password
 
 The handleSubmit function includes a try-catch block to handle the password request and displays the result inside the `Toaster`. The response status codes are managed as follows:
 
-* **StatusCodes.OK**: Successful request and navigates to [Login](https://github.com/amplimindcc/frontend/wiki/Pages#login) page.
+* **StatusCodes.OK**: Successful request and navigates to [Login](https://github.com/SrNski/frontend/wiki/Pages#login) page.
 * **StatusCodes.BAD_REQUEST**: Displays an error toast indicating a not valid token.
 * **StatusCodes.FORBIDDEN**: Displays an error toast indicating a expired token.
 * **StatusCodes.CONFLICT**: Displays an error toast indicating an already used token.
@@ -194,13 +194,13 @@ _Questions regarding ResetPassword page: [@ImpyKid](https://github.com/ImpyKid),
 # ResetPasswordRequest
 `./src/pages/ResetPasswordRequest`
 
-This page is reached in the [Login](https://github.com/amplimindcc/frontend/wiki/Pages#login) page clicking on "forgot password?" (language may differ) hyperlink. It provides a input for submit the email address, a button for sumbit the request and a cancel button for redirect back to [Login](https://github.com/amplimindcc/frontend/wiki/Pages#login).
+This page is reached in the [Login](https://github.com/SrNski/frontend/wiki/Pages#login) page clicking on "forgot password?" (language may differ) hyperlink. It provides a input for submit the email address, a button for sumbit the request and a cancel button for redirect back to [Login](https://github.com/SrNski/frontend/wiki/Pages#login).
 
 ### Handling Change Password Request
 
 The handleSubmit function includes a try-catch block to handle the password request and displays the result inside the `Toaster`. The response status codes are managed as follows:
 
-* **StatusCodes.OK**: Successful request and navigates to [Login](https://github.com/amplimindcc/frontend/wiki/Pages#login) page.
+* **StatusCodes.OK**: Successful request and navigates to [Login](https://github.com/SrNski/frontend/wiki/Pages#login) page.
 * **StatusCodes.UNPROCESSABLE_ENTITY**: Displays an error toast indicating a not valid email address.
 * **StatusCodes.NOT_FOUND**: Displays an error toast indicating a not existant user.
 * **Catch Block**: For Network errors.
