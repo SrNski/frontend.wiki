@@ -73,4 +73,4 @@ _Questions regarding passwordService: [@MysterionAutotronic](https://github.com/
 # Other Services
 `./src/services/*.ts`
 
-The other services are self-explanatory (e.g. user service for CRUD operations regarding the user model) and the function implementations depend solely on the backend. As mentioned in [serviceHelper](https://github.com/amplimindcc/frontend/wiki/Services#servicehelper) section the requests are kept minimalist as possible and do not implement any data processing or error handling.
+The other services are self-explanatory (e.g. user service for CRUD operations regarding the user model) and the function implementations depend solely on the backend. As mentioned in [serviceHelper](https://github.com/SrNski/frontend/wiki/Services#servicehelper) section the requests are kept minimalist as possible and do not implement any data processing or error handling.
